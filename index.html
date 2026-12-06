@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Vitória Ribeiro, psicóloga online para mulheres. Fale comigo no WhatsApp ou conheça meu site." />
+    <link rel="icon" href="data:," />
+    <title>Vitória Ribeiro — Link da Bio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbf9fc;
+        --bg-soft: #f2ecf7;
+        --card: #ffffff;
+        --ink: #2e2a36;
+        --muted: #6e6579;
+        --deep: #4f4368;
+        --deep-hover: #423757;
+        --lilac: #9d84c2;
+        --line: #ded3ea;
+        --sage: #8fa998;
+        --radius-photo: 999px 999px 24px 24px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Jost", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        height: 100dvh;
+        overflow: hidden;
+        position: relative;
+      }
+      /* Fundo animado do topo, na paleta lilás e verde do site.
+         Ele se move sozinho e acompanha o dedo, o mouse e a rolagem. */
+      .bg-fx {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+        margin: 0 auto;
+        height: 100dvh;
+        padding: clamp(10px, 2.2dvh, 22px) 20px clamp(8px, 1.8dvh, 16px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+      }
+      .photo-frame {
+        flex: 0 0 auto;
+        width: min(150px, 34vw, 24dvh);
+        aspect-ratio: 4 / 5;
+        border-radius: var(--radius-photo);
+        padding: 5px;
+        background: linear-gradient(160deg, var(--lilac), var(--sage));
+        box-shadow: 0 14px 30px rgba(79, 67, 104, 0.20);
+      }
+      .photo-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+        border-radius: 999px 999px 19px 19px;
+        background: var(--bg-soft);
+      }
+      .identity { flex: 0 0 auto; }
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(1.65rem, 4.6dvh, 2rem);
+        line-height: 1.05;
+        margin: clamp(6px, 1.2dvh, 12px) 0 2px;
+        color: var(--deep);
+      }
+      .role {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+      }
+      .crp {
+        margin: 2px 0 0;
+        font-size: 0.76rem;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .invite {
+        flex: 0 1 auto;
+        margin: clamp(6px, 1.4dvh, 12px) 0 0;
+        font-size: clamp(0.86rem, 2.15dvh, 0.95rem);
+        font-weight: 300;
+        line-height: 1.48;
+        color: var(--ink);
+        max-width: 42ch;
+      }
+      .invite strong { font-weight: 500; color: var(--deep); }
+      .invite em { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2em; }
+      .themes {
+        flex: 0 0 auto;
+        margin: clamp(5px, 1.1dvh, 10px) 0 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .themes span { white-space: nowrap; }
+      .themes i { font-style: normal; color: var(--lilac); padding: 0 2px; }
+      .actions {
+        flex: 0 0 auto;
+        width: 100%;
+        margin-top: clamp(8px, 1.6dvh, 14px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        min-height: 50px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-family: "Jost", system-ui, sans-serif;
+        font-size: 0.97rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn svg { flex: 0 0 auto; }
+      .btn:active { transform: scale(0.985); }
+      .btn:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+      .btn-primary {
+        background: var(--deep);
+        color: #fbf9fc;
+        box-shadow: 0 10px 22px rgba(79, 67, 104, 0.28);
+      }
+      .btn-primary:hover { background: var(--deep-hover); }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--deep);
+        border: 1.5px solid var(--line);
+      }
+      .btn-ghost:hover { border-color: var(--lilac); background: var(--bg-soft); }
+      .btn small {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 400;
+        opacity: 0.82;
+        margin-top: 0;
+      }
+      .btn .label { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.22; text-align: left; }
+      .trust {
+        flex: 0 0 auto;
+        margin: clamp(6px, 1.3dvh, 12px) 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 14px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .trust li {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .trust ul { display: contents; margin: 0; padding: 0; }
+      .trust svg { color: var(--sage); flex: 0 0 auto; }
+      footer {
+        flex: 0 0 auto;
+        margin-top: clamp(6px, 1.3dvh, 12px);
+        padding-top: clamp(6px, 1.2dvh, 10px);
+        border-top: 1px solid var(--line);
+        width: 100%;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--deep);
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 2px 6px;
+      }
+      footer a:hover { text-decoration: underline; }
+      /* Telas baixinhas: encolhe um pouco mais para continuar cabendo tudo. */
+      @media (max-height: 620px) {
+        .photo-frame { width: min(118px, 30vw, 21dvh); }
+        .invite { line-height: 1.4; }
+        .btn { min-height: 46px; padding: 7px 16px; }
+        .btn small { display: none; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .wrap > * { animation: rise 0.5s ease both; }
+        .wrap > *:nth-child(2) { animation-delay: 0.05s; }
+        .wrap > *:nth-child(3) { animation-delay: 0.10s; }
+        .wrap > *:nth-child(4) { animation-delay: 0.15s; }
+        .wrap > *:nth-child(5) { animation-delay: 0.20s; }
+        .wrap > *:nth-child(6) { animation-delay: 0.25s; }
+        @keyframes rise {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas class="bg-fx" id="bgFx" aria-hidden="true"></canvas>
+
+    <main class="wrap">
+      <div class="photo-frame">
+        <img src="assets/vitoria.jpg" alt="Vitória Ribeiro, psicóloga, sorrindo para a câmera" />
+      </div>
+
+      <div class="identity">
+        <h1>Vitória Ribeiro</h1>
+        <p class="role">Psicóloga · Terapia online para mulheres</p>
+        <p class="crp">CRP 11/22075</p>
+      </div>
+
+      <p class="invite">
+        Você não precisa passar por isso sozinha. Aqui, você encontra um espaço de escuta, sem
+        julgamentos, para se fortalecer e <em>voltar a ser prioridade na sua própria história.</em>
+      </p>
+
+      <p class="themes">
+        <span>Dependência emocional</span><i>·</i>
+        <span>Ansiedade</span><i>·</i>
+        <span>Autoestima</span><i>·</i>
+        <span>Relacionamentos</span>
+      </p>
+
+      <nav class="actions" aria-label="Links principais">
+        <a class="btn btn-primary" href="https://wa.me/554796203867?text=Ol%C3%A1%2C%20Vit%C3%B3ria!%20Vim%20pelo%20seu%20Instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20terapia." target="_blank" rel="noopener">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <span class="label">
+            Fale comigo
+            <small>No WhatsApp, para conversarmos sobre o que você está vivendo</small>
+          </span>
+        </a>
+
+        <a class="btn btn-ghost" href="https://psivitoriaribeiro.vercel.app/" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="label">
+            Me conhecer um pouco mais
+            <small>No meu site: sobre mim, como funciona a terapia e horários</small>
+          </span>
+        </a>
+      </nav>
+
+      <div class="trust">
+        <ul>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Atendimento exclusivo online
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Sigilo profissional
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Horários flexíveis
+          </li>
+        </ul>
+      </div>
+
+      <footer>
+        <a href="https://www.instagram.com/psi.mariavitoriaribeiro/" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+          @psi.mariavitoriaribeiro
+        </a>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById("bgFx");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var W = 0, H = 0, dpr = 1;
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth;
+          H = window.innerHeight;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        // Deslocamento que acompanha o dedo, o mouse e a rolagem da página.
+        var targetX = 0, targetY = 0, offX = 0, offY = 0;
+        function onPoint(x, y) {
+          targetX = (x / Math.max(W, 1) - 0.5) * 2;
+          targetY = (y / Math.max(H, 1) - 0.5) * 2;
+        }
+        window.addEventListener("pointermove", function (e) { onPoint(e.clientX, e.clientY); }, { passive: true });
+        window.addEventListener("touchmove", function (e) {
+          if (e.touches && e.touches[0]) onPoint(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener("scroll", function () {
+          targetY = Math.max(-1, Math.min(1, (window.scrollY || 0) / 300));
+        }, { passive: true });
+
+        // Efeito de veludo do site principal: dobras de tecido em lilás e
+        // roxo, com um toque de verde, ondulando sem parar e acompanhando
+        // o dedo, o mouse e a rolagem. Fica atrás de tudo, mais forte no
+        // topo e bem suave embaixo, para não atrapalhar a leitura.
+        function draw(t) {
+          ctx.clearRect(0, 0, W, H);
+          offX += (targetX - offX) * 0.045;
+          offY += (targetY - offY) * 0.045;
+
+          var drift = t * 0.00035;
+          var step = 5;
+          for (var x = -step; x < W + step; x += step) {
+            // Sombra e luz das dobras: duas ondas sobrepostas criam o
+            // relevo do tecido, e a fase muda com a altura, como um pano
+            // drapeado que balança.
+            var sway = Math.sin(x * 0.004 + drift * 0.7 + offY * 0.9) * 14;
+            var fold = Math.sin(x * 0.016 + drift + offX * 1.6 + sway * 0.02)
+                     + 0.6 * Math.sin(x * 0.006 - drift * 0.6 + offX * 0.8);
+            var light = 0.5 + fold / 3.2; // 0 a 1
+            var sageMix = 0.5 + 0.5 * Math.sin(x * 0.003 - drift * 0.5 + 2.1);
+            var rC, gC, bC;
+            if (sageMix > 0.72) {
+              rC = 143; gC = 169; bC = 152; // verde sálvia
+            } else if (light > 0.62) {
+              rC = 206; gC = 186; bC = 232; // brilho do veludo
+            } else {
+              rC = 140; gC = 112; bC = 182; // sombra do veludo
+            }
+            var alpha = 0.05 + Math.abs(light - 0.5) * 0.30;
+            ctx.fillStyle = "rgba(" + rC + "," + gC + "," + bC + "," + alpha.toFixed(3) + ")";
+            ctx.fillRect(x, 0, step + 1, H);
+          }
+
+          // Brilho diagonal que desliza devagar, como a luz no tecido.
+          var sheenX = W * (0.5 + 0.45 * Math.sin(drift * 0.6 + offX * 0.7));
+          var sheen = ctx.createRadialGradient(sheenX, H * 0.08, 0, sheenX, H * 0.08, Math.max(W, H) * 0.62);
+          sheen.addColorStop(0, "rgba(226,214,246,0.35)");
+          sheen.addColorStop(1, "rgba(226,214,246,0)");
+          ctx.fillStyle = sheen;
+          ctx.fillRect(0, 0, W, H);
+
+          // Véu do fundo: devolve a cor clara da página de cima para baixo,
+          // para o veludo aparecer no topo e sumir onde fica o texto.
+          var veil = ctx.createLinearGradient(0, 0, 0, H);
+          veil.addColorStop(0, "rgba(251,249,252,0.06)");
+          veil.addColorStop(0.45, "rgba(251,249,252,0.42)");
+          veil.addColorStop(1, "rgba(251,249,252,0.88)");
+          ctx.fillStyle = veil;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        if (reduced) {
+          draw(1200);
+        } else {
+          (function loop(t) {
+            draw(t || 0);
+            window.requestAnimationFrame(loop);
+          })(0);
+        }
+      })();
+    </script>
+  </body>
+</html>
